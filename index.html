@@ -1045,9 +1045,6 @@
           </button>
         </div>
 
-        <!-- Dynamic Tool Body -->
-        <div id="pdfToolStage" class="space-y-5"></div>
-
         <!-- Tool Result Banner -->
         <div id="pdfResultArea" aria-live="polite" class="hidden bg-white dark:bg-slate-900 rounded-2xl border-2 border-emerald-500/60 p-4 sm:p-5 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1084,6 +1081,9 @@
           </div>
           <div id="pdfResultGallery" class="hidden mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
         </div>
+
+        <!-- Dynamic Tool Body -->
+        <div id="pdfToolStage" class="space-y-5"></div>
       </div>
 
     </div><!-- /#pdfStudioView -->
@@ -2838,12 +2838,27 @@
           gal.classList.add('hidden');
         }
         $('pdfChainBar').classList.toggle('hidden', !(blob && blob.type === 'application/pdf'));
-        $('pdfResultArea').classList.remove('hidden');
+        const resEl = $('pdfResultArea');
+        resEl.classList.remove('hidden');
+        // Place result right after the first dropzone if one exists inside #pdfToolStage, else keep at top
+        const stage = $('pdfToolStage');
+        const firstDrop = stage && stage.firstElementChild;
+        if (firstDrop && firstDrop.querySelector && firstDrop.querySelector('input[type="file"]')) {
+          firstDrop.insertAdjacentElement('afterend', resEl);
+        } else if (stage && stage.parentElement) {
+          stage.parentElement.insertBefore(resEl, stage);
+        }
+        resEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         if (window.lucide) lucide.createIcons();
       }
 
       function hidePdfResult() {
-        $('pdfResultArea').classList.add('hidden');
+        const resEl = $('pdfResultArea');
+        const stage = $('pdfToolStage');
+        if (resEl && stage && stage.parentElement && resEl.parentElement === stage) {
+          stage.parentElement.insertBefore(resEl, stage);
+        }
+        if (resEl) resEl.classList.add('hidden');
         pdfState.resultBlob = null;
       }
 
@@ -2985,6 +3000,10 @@
       // ---------- Render Dynamic Stage per Tool ----------
       function renderActiveToolStage() {
         const stage = $('pdfToolStage');
+        const resEl = $('pdfResultArea');
+        if (resEl && stage && stage.parentElement && resEl.parentElement === stage) {
+          stage.parentElement.insertBefore(resEl, stage);
+        }
         const id = pdfState.activeTool;
         stage.innerHTML = '';
 
@@ -3202,10 +3221,18 @@
             });
             box.appendChild(grid);
 
+            const actionLabel = id === 'rearrange' ? 'Save Reordered PDF' : id === 'remove' ? 'Remove Selected Pages' : id === 'extract' ? 'Extract Selected Pages' : 'Apply Rotation';
+            const goTop = document.createElement('button');
+            goTop.type = 'button';
+            goTop.className = 'px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm shadow-sm';
+            goTop.textContent = actionLabel;
+            topBar.appendChild(goTop);
+
             const go = document.createElement('button');
             go.type = 'button';
             go.className = 'w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm';
-            go.textContent = id === 'rearrange' ? 'Save Reordered PDF' : id === 'remove' ? 'Remove Selected Pages' : id === 'extract' ? 'Extract Selected Pages' : 'Apply Rotation';
+            go.textContent = actionLabel;
+            goTop.addEventListener('click', () => go.click());
             go.addEventListener('click', async () => {
               const src = await window.PDFLib.PDFDocument.load(f.bytes, { ignoreEncryption: true });
               if (id === 'rotate') {
