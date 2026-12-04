@@ -17,16 +17,17 @@
           },
           colors: {
             brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              200: '#c7d2fe',
-              300: '#a5b4fc',
-              400: '#818cf8',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              800: '#3730a3',
-              900: '#312e81',
+              50: '#fff4ed',
+              100: '#ffe6d5',
+              200: '#fecaa9',
+              300: '#fda572',
+              400: '#ff8547',
+              500: '#ff6f28',
+              600: '#ff6115',
+              700: '#e04c06',
+              800: '#b83c08',
+              900: '#94320c',
+              950: '#431407',
             }
           }
         }
@@ -60,6 +61,10 @@
         linear-gradient(-45deg, transparent 75%, #1e293b 75%);
     }
 
+    input[type="checkbox"] {
+      accent-color: #ff6115;
+    }
+
     /* Custom range slider */
     input[type="range"] {
       -webkit-appearance: none;
@@ -81,7 +86,7 @@
       height: 18px;
       width: 18px;
       border-radius: 9999px;
-      background: #4f46e5;
+      background: #ff6115;
       border: 2px solid #ffffff;
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
       margin-top: -6px;
@@ -89,7 +94,7 @@
     }
     input[type="range"]::-webkit-slider-thumb:hover {
       transform: scale(1.12);
-      background: #4338ca;
+      background: #e04c06;
     }
 
     /* Before/After comparison slider */
@@ -120,7 +125,7 @@
       width: 40px;
       height: 40px;
       border-radius: 9999px;
-      background: #4f46e5;
+      background: #ff6115;
       color: #ffffff;
       border: 3px solid #ffffff;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
@@ -143,7 +148,206 @@
       border-radius: 9999px;
     }
     .dark ::-webkit-scrollbar-thumb {
-      background: #334155;
+      background: #3a3a42;
+    }
+
+    /* ---------- Motion & Charcoal Dark Mode Tokens ---------- */
+    :root {
+      --duration-instant: 110ms;
+      --duration-fast: 160ms;
+      --duration-normal: 220ms;
+      --duration-slow: 280ms;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+      /* Charcoal dark elevation ramp */
+      --ch-bg: #121214;
+      --ch-surface: #1b1b1f;
+      --ch-elevated: #242429;
+      --ch-hover: #2d2d34;
+      --ch-border: #2c2c33;
+      --ch-border-strong: #3b3b45;
+      --ch-fg: #ececf0;
+      --ch-fg-secondary: #c4c4cc;
+      --ch-muted: #8e8e98;
+    }
+
+    /* Suppress color transitions during instant theme swap */
+    .theme-switching,
+    .theme-switching * {
+      transition: none !important;
+    }
+
+    /* Charcoal Dark Mode (elevation via lightness, neutral matte charcoal) */
+    .dark body,
+    .dark .dark\:bg-slate-950 {
+      background-color: var(--ch-bg) !important;
+      color: var(--ch-fg);
+    }
+    .dark .dark\:bg-slate-900 {
+      background-color: var(--ch-surface) !important;
+    }
+    .dark .dark\:bg-slate-900\/85 {
+      background-color: rgba(27, 27, 31, 0.88) !important;
+    }
+    .dark .dark\:bg-slate-900\/50 {
+      background-color: rgba(27, 27, 31, 0.6) !important;
+    }
+    .dark .dark\:bg-slate-800 {
+      background-color: var(--ch-elevated) !important;
+    }
+    .dark .dark\:bg-slate-800\/70 {
+      background-color: rgba(36, 36, 41, 0.78) !important;
+    }
+    .dark .dark\:bg-slate-950\/75 {
+      background-color: rgba(12, 12, 14, 0.8) !important;
+    }
+    .dark .dark\:hover\:bg-slate-800:hover {
+      background-color: var(--ch-elevated) !important;
+    }
+    .dark .dark\:hover\:bg-slate-700:hover {
+      background-color: var(--ch-hover) !important;
+    }
+    .dark .dark\:border-slate-800,
+    .dark .dark\:border-slate-800\/80 {
+      border-color: var(--ch-border) !important;
+    }
+    .dark .dark\:border-slate-700,
+    .dark .dark\:border-slate-700\/80,
+    .dark .dark\:hover\:border-slate-700:hover,
+    .dark .dark\:hover\:border-slate-600:hover {
+      border-color: var(--ch-border-strong) !important;
+    }
+    .dark .dark\:text-white,
+    .dark .dark\:text-slate-100 {
+      color: var(--ch-fg) !important;
+    }
+    .dark .dark\:text-slate-200,
+    .dark .dark\:text-slate-300 {
+      color: var(--ch-fg-secondary) !important;
+    }
+    .dark .dark\:text-slate-400 {
+      color: var(--ch-muted) !important;
+    }
+    .dark .checkerboard {
+      background-color: #18181b;
+      background-image:
+        linear-gradient(45deg, #25252a 25%, transparent 25%),
+        linear-gradient(-45deg, #25252a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #25252a 75%),
+        linear-gradient(-45deg, transparent 75%, #25252a 75%);
+    }
+    .dark input[type="range"]::-webkit-slider-runnable-track {
+      background: #32323a;
+    }
+
+    /* ---------- Relevant, Purposeful Animations ---------- */
+    @keyframes tabPanelEnter {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes cardExit {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0; transform: scale(0.97) translateY(-4px); }
+    }
+    @keyframes modalBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalDialogIn {
+      from { opacity: 0; transform: scale(0.95) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes modalDialogOut {
+      from { opacity: 1; transform: scale(1) translateY(0); }
+      to { opacity: 0; transform: scale(0.97) translateY(4px); }
+    }
+    @keyframes toastEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes shimmerSweep {
+      0% { background-position: -150% 0; }
+      100% { background-position: 250% 0; }
+    }
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes statHighlight {
+      0% { opacity: 0.6; transform: translateY(2px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge-converting {
+      background-image: linear-gradient(90deg, transparent 0%, rgba(255, 97, 21, 0.26) 50%, transparent 100%);
+      background-size: 200% 100%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      button:not(:disabled) {
+        transition: transform var(--duration-instant) var(--ease-out),
+                    background-color var(--duration-fast) var(--ease-out),
+                    border-color var(--duration-fast) var(--ease-out),
+                    color var(--duration-fast) var(--ease-out),
+                    opacity var(--duration-fast) var(--ease-out);
+      }
+      button:not(:disabled):active {
+        transform: scale(0.97);
+      }
+      .panel-animate {
+        animation: tabPanelEnter var(--duration-fast) var(--ease-out) both;
+      }
+      .queue-card-enter {
+        animation: cardEnter var(--duration-normal) var(--ease-out) both;
+      }
+      .queue-card-exit {
+        animation: cardExit var(--duration-fast) var(--ease-exit) forwards;
+        pointer-events: none;
+      }
+      .badge-converting {
+        animation: shimmerSweep 1.3s linear infinite;
+      }
+      .toast-enter {
+        animation: toastEnter var(--duration-normal) var(--ease-out) both;
+      }
+      .stat-pop {
+        animation: statHighlight var(--duration-normal) var(--ease-out);
+      }
+      #dropZone {
+        transition: transform var(--duration-fast) var(--ease-out),
+                    border-color var(--duration-fast) var(--ease-out),
+                    background-color var(--duration-fast) var(--ease-out);
+      }
+      #dropZone.is-dragging {
+        transform: scale(1.01);
+      }
+      #dropZone.is-dragging .drop-icon-wrap {
+        animation: iconFloat 900ms ease-in-out infinite;
+      }
+      #compareModal.modal-open {
+        animation: modalBackdropIn var(--duration-fast) var(--ease-out) both;
+      }
+      #compareModal.modal-open .compare-dialog {
+        animation: modalDialogIn var(--duration-normal) var(--ease-out) both;
+      }
+      #compareModal.modal-closing {
+        opacity: 0;
+        transition: opacity var(--duration-fast) var(--ease-exit);
+      }
+      #compareModal.modal-closing .compare-dialog {
+        animation: modalDialogOut var(--duration-fast) var(--ease-exit) forwards;
+      }
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .queue-card:hover {
+        transform: translateY(-1px);
+      }
     }
   </style>
 </head>
@@ -153,7 +357,7 @@
   <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-violet-600 flex items-center justify-center text-white shadow-sm shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-sm shrink-0">
           <i data-lucide="layers" class="w-5 h-5"></i>
         </div>
         <div class="truncate">
@@ -510,7 +714,7 @@
         <!-- Drag & Drop Upload Zone -->
         <div id="dropZone" tabindex="0" role="button" aria-label="Upload images" class="group relative rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-400 bg-white dark:bg-slate-900 p-7 sm:p-9 text-center cursor-pointer transition-all shadow-sm">
           <input id="fileInput" type="file" multiple accept="image/*,.webp,.avif,.png,.jpg,.jpeg,.gif,.bmp,.svg" class="hidden" />
-          <div class="w-14 h-14 mx-auto mb-3.5 rounded-2xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+          <div class="drop-icon-wrap w-14 h-14 mx-auto mb-3.5 rounded-2xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center group-hover:scale-105 transition-transform">
             <i data-lucide="upload-cloud" class="w-7 h-7"></i>
           </div>
           <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Drop images here, click to browse, or paste (Ctrl+V)</h2>
@@ -582,7 +786,7 @@
               </div>
             </div>
             <div class="flex items-start gap-3">
-              <div class="p-2 rounded-lg bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 shrink-0">
+              <div class="p-2 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 shrink-0">
                 <i data-lucide="split-square-horizontal" class="w-4 h-4"></i>
               </div>
               <div>
@@ -599,7 +803,7 @@
 
   <!-- Before / After Comparison Modal -->
   <div id="compareModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+    <div class="compare-dialog bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
         <div class="min-w-0">
           <h3 id="compareTitle" class="text-sm font-bold text-slate-900 dark:text-white truncate">Compare Output</h3>
@@ -683,7 +887,8 @@
         supportsWebp: true,
         supportsAvif: false,
         comparingId: null,
-        reconvertTimer: null
+        reconvertTimer: null,
+        animatedIds: new Set()
       };
 
       // ---------- DOM Refs ----------
@@ -745,13 +950,14 @@
           success: 'bg-emerald-600 text-white border-emerald-500',
           error: 'bg-rose-600 text-white border-rose-500'
         };
-        el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium shadow-lg transition-all duration-200 ${colors[type] || colors.info}`;
+        el.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium shadow-lg ${colors[type] || colors.info}`;
         el.textContent = message;
         container.appendChild(el);
         setTimeout(() => {
+          el.style.transition = 'opacity 160ms cubic-bezier(0.4, 0, 1, 1), transform 160ms cubic-bezier(0.4, 0, 1, 1)';
           el.style.opacity = '0';
-          el.style.transform = 'translateY(8px)';
-          setTimeout(() => el.remove(), 220);
+          el.style.transform = 'translateY(8px) scale(0.97)';
+          setTimeout(() => el.remove(), 180);
         }, 2800);
       }
 
@@ -782,8 +988,14 @@
       }
 
       function toggleTheme() {
+        document.documentElement.classList.add('theme-switching');
         const isDark = document.documentElement.classList.toggle('dark');
         try { localStorage.setItem('webp_studio_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            document.documentElement.classList.remove('theme-switching');
+          });
+        });
       }
 
       // ---------- Image Loading & Conversion Engine ----------
@@ -1226,14 +1438,25 @@
           savedEl.className = 'text-base sm:text-lg font-bold text-amber-600 dark:text-amber-400 tabular-nums mt-0.5';
         }
 
+        savedEl.classList.remove('stat-pop');
+        void savedEl.offsetWidth;
+        savedEl.classList.add('stat-pop');
         $('btnDownloadZipLabel').textContent = count > 1 ? `Download All (${count} ZIP)` : 'Download File';
       }
 
       function renderQueue() {
         queueList.innerHTML = '';
+        let newIndex = 0;
         for (const item of state.items) {
           const card = document.createElement('div');
-          card.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-sm hover:border-slate-300 dark:hover:border-slate-700 transition';
+          const isNew = !state.animatedIds.has(item.id);
+          if (isNew) state.animatedIds.add(item.id);
+          card.dataset.cardId = String(item.id);
+          card.className = `queue-card ${isNew ? 'queue-card-enter ' : ''}bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-sm hover:border-slate-300 dark:hover:border-slate-700 transition`;
+          if (isNew) {
+            card.style.animationDelay = `${Math.min(newIndex * 35, 180)}ms`;
+            newIndex++;
+          }
 
           const savingsPct = item.origSize > 0 && item.outSize > 0
             ? Math.round(((item.origSize - item.outSize) / item.origSize) * 100)
@@ -1244,7 +1467,7 @@
                 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">-${savingsPct}%</span>`
                 : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300">+${Math.abs(savingsPct)}%</span>`)
             : item.status === 'converting'
-              ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-300">Converting...</span>`
+              ? `<span class="badge-converting px-2 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-300">Converting...</span>`
               : item.status === 'error'
                 ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-600 dark:bg-rose-950 dark:text-rose-300">Error</span>`
                 : '';
@@ -1376,7 +1599,9 @@
         };
 
         setCompareSplit(50);
-        $('compareModal').classList.remove('hidden');
+        const modal = $('compareModal');
+        modal.classList.remove('hidden', 'modal-closing');
+        modal.classList.add('modal-open');
         if (window.lucide) lucide.createIcons();
       }
 
@@ -1388,8 +1613,15 @@
       }
 
       function closeCompareModal() {
-        $('compareModal').classList.add('hidden');
+        const modal = $('compareModal');
+        if (modal.classList.contains('hidden')) return;
+        modal.classList.remove('modal-open');
+        modal.classList.add('modal-closing');
         state.comparingId = null;
+        setTimeout(() => {
+          modal.classList.add('hidden');
+          modal.classList.remove('modal-closing');
+        }, 160);
       }
 
       // ---------- Settings UI Sync ----------
@@ -1538,7 +1770,13 @@
                 : 'settings-tab-btn py-2.5 px-2 text-center border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition';
             });
             document.querySelectorAll('.settings-panel').forEach((panel) => {
-              panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+              const isTarget = panel.id === `tab-${target}`;
+              panel.classList.toggle('hidden', !isTarget);
+              if (isTarget) {
+                panel.classList.remove('panel-animate');
+                void panel.offsetWidth;
+                panel.classList.add('panel-animate');
+              }
             });
           });
         });
@@ -1752,13 +1990,13 @@
         ['dragenter', 'dragover'].forEach((evt) => {
           dropZone.addEventListener(evt, (e) => {
             e.preventDefault();
-            dropZone.classList.add('border-brand-500', 'bg-brand-50/40', 'dark:bg-brand-950/30');
+            dropZone.classList.add('is-dragging', 'border-brand-500', 'bg-brand-50/40', 'dark:bg-brand-950/30');
           });
         });
         ['dragleave', 'drop'].forEach((evt) => {
           dropZone.addEventListener(evt, (e) => {
             e.preventDefault();
-            dropZone.classList.remove('border-brand-500', 'bg-brand-50/40', 'dark:bg-brand-950/30');
+            dropZone.classList.remove('is-dragging', 'border-brand-500', 'bg-brand-50/40', 'dark:bg-brand-950/30');
           });
         });
         dropZone.addEventListener('drop', (e) => {
@@ -1798,11 +2036,21 @@
             triggerBlobDownload(item.outBlob, item.outName);
             showToast(`Downloaded ${item.outName}`, 'success');
           } else if (action === 'remove') {
-            if (item.origUrl) URL.revokeObjectURL(item.origUrl);
-            if (item.outUrl) URL.revokeObjectURL(item.outUrl);
-            state.items = state.items.filter((it) => it.id !== id);
-            renderQueue();
-            updateStats();
+            const cardEl = queueList.querySelector(`[data-card-id="${id}"]`);
+            const finalizeRemove = () => {
+              if (item.origUrl) URL.revokeObjectURL(item.origUrl);
+              if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+              state.animatedIds.delete(id);
+              state.items = state.items.filter((it) => it.id !== id);
+              renderQueue();
+              updateStats();
+            };
+            if (cardEl) {
+              cardEl.classList.add('queue-card-exit');
+              setTimeout(finalizeRemove, 150);
+            } else {
+              finalizeRemove();
+            }
           }
         });
 
