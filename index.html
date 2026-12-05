@@ -481,13 +481,126 @@
         color: #d4d4dc !important;
       }
     }
+
+    /* ---------- Apple Liquid Glass Design System ---------- */
+    :root {
+      --lg-surface: rgba(255, 255, 255, 0.68);
+      --lg-surface-strong: rgba(255, 255, 255, 0.80);
+      --lg-border: rgba(255, 255, 255, 0.72);
+      --lg-border-outer: rgba(15, 23, 42, 0.08);
+      --lg-rim: inset 0 1px 0 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 0 rgba(15, 23, 42, 0.04);
+      --lg-shadow: 0 8px 28px -8px rgba(15, 23, 42, 0.10), 0 1px 2px rgba(15, 23, 42, 0.05);
+      --lg-sheen: rgba(255, 97, 21, 0.032);
+      --lg-sheen-core: rgba(255, 255, 255, 0.32);
+    }
+
+    .dark {
+      --lg-surface: rgba(27, 27, 31, 0.68);
+      --lg-surface-strong: rgba(32, 32, 37, 0.82);
+      --lg-border: rgba(255, 255, 255, 0.12);
+      --lg-border-outer: rgba(255, 255, 255, 0.09);
+      --lg-rim: inset 0 1px 0 0 rgba(255, 255, 255, 0.17), inset 0 -1px 0 0 rgba(0, 0, 0, 0.35);
+      --lg-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.4);
+      --lg-sheen: rgba(255, 255, 255, 0.035);
+      --lg-sheen-core: rgba(255, 255, 255, 0.065);
+    }
+
+    /* Distinct Active Pill inside Liquid Glass segmented controls (Light & Charcoal Dark) */
+    .lg-active-pill {
+      background: rgba(255, 255, 255, 0.96) !important;
+      color: #0f172a !important;
+      border: 1px solid rgba(15, 23, 42, 0.08) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 4px 12px -2px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(255, 97, 21, 0.12);
+    }
+    .dark .lg-active-pill {
+      background: rgba(255, 255, 255, 0.14) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 4px 14px -2px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 97, 21, 0.22);
+    }
+
+    /* Subtle atmospheric canvas so Liquid Glass refracts gentle ambient depth */
+    body {
+      background-color: #f4f5f7;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(255, 97, 21, 0.09), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 88% 0%, rgba(148, 163, 184, 0.14), transparent 55%);
+      background-attachment: fixed;
+    }
+    .dark body {
+      background-color: #121214 !important;
+      background-image:
+        radial-gradient(ellipse 75% 48% at 14% -8%, rgba(255, 97, 21, 0.11), transparent 58%),
+        radial-gradient(ellipse 60% 42% at 88% 4%, rgba(255, 255, 255, 0.035), transparent 52%);
+      background-attachment: fixed;
+    }
+
+    /* Core Liquid Glass material (navigation, floating capsules, toolbars, modals) */
+    .liquid-glass {
+      position: relative;
+      background: var(--lg-surface) !important;
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid var(--lg-border-outer) !important;
+      box-shadow: var(--lg-rim), var(--lg-shadow);
+    }
+    .liquid-glass-strong {
+      position: relative;
+      background: var(--lg-surface-strong) !important;
+      backdrop-filter: blur(26px) saturate(195%);
+      -webkit-backdrop-filter: blur(26px) saturate(195%);
+      border: 1px solid var(--lg-border-outer) !important;
+      box-shadow: var(--lg-rim), var(--lg-shadow);
+    }
+
+    /* Specular pointer-reactive sheen on interactive glass surfaces */
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .liquid-glass-sheen {
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .liquid-glass-sheen > * {
+        position: relative;
+        z-index: 1;
+      }
+      .liquid-glass-sheen::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 260ms var(--ease-out);
+        background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--lg-sheen-core) 0%, var(--lg-sheen) 45%, transparent 75%);
+      }
+      .liquid-glass-sheen:hover::before {
+        opacity: 1;
+      }
+    }
+
+    /* Apple HIG: Reduce Transparency automatically turns Liquid Glass solid */
+    @media (prefers-reduced-transparency: reduce) {
+      .liquid-glass,
+      .liquid-glass-strong {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: #ffffff !important;
+      }
+      .dark .liquid-glass,
+      .dark .liquid-glass-strong {
+        background: #1b1b1f !important;
+      }
+      .liquid-glass-sheen::before {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
   <a href="#mainContent" class="skip-link">Skip to main content</a>
 
   <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md">
+  <header class="sticky top-0 z-30 liquid-glass border-x-0 border-t-0">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-sm shrink-0">
@@ -530,12 +643,12 @@
 
     <!-- Studio Mode Switcher (Image Converter vs PDF Tools) -->
     <nav aria-label="Studio workspace switcher" class="mb-5 flex flex-wrap items-center justify-between gap-3">
-      <div role="tablist" aria-label="Workspace mode" class="inline-flex items-center p-1 rounded-xl bg-slate-200/75 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 w-full sm:w-auto">
-        <button id="studioTabImage" role="tab" aria-selected="true" aria-controls="imageStudioView" type="button" class="studio-mode-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition">
+      <div role="tablist" aria-label="Workspace mode" class="liquid-glass liquid-glass-sheen inline-flex items-center p-1 rounded-full w-full sm:w-auto">
+        <button id="studioTabImage" role="tab" aria-selected="true" aria-controls="imageStudioView" type="button" class="studio-mode-btn lg-active-pill flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition">
           <i data-lucide="image" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
           Image Converter
         </button>
-        <button id="studioTabPdf" role="tab" aria-selected="false" aria-controls="pdfStudioView" type="button" class="studio-mode-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+        <button id="studioTabPdf" role="tab" aria-selected="false" aria-controls="pdfStudioView" type="button" class="studio-mode-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
           <i data-lucide="file-text" class="w-4 h-4"></i>
           PDF Tools
           <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-brand-600 text-white">22</span>
@@ -547,20 +660,20 @@
 
     <!-- Quick Mode Preset Bar -->
     <section class="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <div role="group" aria-label="Quick conversion presets" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full bg-white dark:bg-slate-900 p-1.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm snap-x">
-        <button type="button" data-quick-preset="to-webp" class="quick-preset-btn shrink-0 snap-start px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-brand-600 text-white shadow-sm">
+      <div role="group" aria-label="Quick conversion presets" class="liquid-glass liquid-glass-sheen flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full p-1.5 rounded-full snap-x">
+        <button type="button" data-quick-preset="to-webp" class="quick-preset-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-brand-600 text-white shadow-sm">
           Images → WebP
         </button>
-        <button type="button" data-quick-preset="webp-to-png" class="quick-preset-btn shrink-0 snap-start px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button type="button" data-quick-preset="webp-to-png" class="quick-preset-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
           WebP → PNG
         </button>
-        <button type="button" data-quick-preset="webp-to-jpg" class="quick-preset-btn shrink-0 snap-start px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button type="button" data-quick-preset="webp-to-jpg" class="quick-preset-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
           WebP → JPG
         </button>
-        <button type="button" data-quick-preset="to-avif" class="quick-preset-btn shrink-0 snap-start px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button type="button" data-quick-preset="to-avif" class="quick-preset-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
           Any → AVIF
         </button>
-        <button type="button" data-quick-preset="web-optimize" class="quick-preset-btn shrink-0 snap-start px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button type="button" data-quick-preset="web-optimize" class="quick-preset-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
           Web Optimize (&lt;200KB)
         </button>
       </div>
@@ -609,7 +722,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
       <!-- Left Column: Customization Panel -->
-      <aside aria-label="Conversion settings" class="order-2 lg:order-1 lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <aside aria-label="Conversion settings" class="liquid-glass liquid-glass-sheen order-2 lg:order-1 lg:col-span-4 rounded-3xl overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <div class="flex items-center gap-2">
             <i data-lucide="sliders-horizontal" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
@@ -896,7 +1009,7 @@
       <section aria-label="Upload and conversion queue" class="order-1 lg:order-2 lg:col-span-8 space-y-5">
 
         <!-- Drag & Drop Upload Zone -->
-        <div id="dropZone" tabindex="0" role="button" aria-label="Upload images" class="group relative rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-400 bg-white dark:bg-slate-900 p-7 sm:p-9 text-center cursor-pointer transition-all shadow-sm">
+        <div id="dropZone" tabindex="0" role="button" aria-label="Upload images" class="liquid-glass liquid-glass-sheen group relative rounded-3xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-400 p-7 sm:p-9 text-center cursor-pointer transition-all">
           <input id="fileInput" type="file" multiple accept="image/*,.webp,.avif,.png,.jpg,.jpeg,.gif,.bmp,.svg" class="hidden" />
           <div class="drop-icon-wrap w-14 h-14 mx-auto mb-3.5 rounded-2xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center group-hover:scale-105 transition-transform">
             <i data-lucide="upload-cloud" class="w-7 h-7"></i>
@@ -909,19 +1022,19 @@
 
         <!-- Batch Summary KPI Bar -->
         <div id="statsBar" aria-live="polite" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3.5">
+          <div class="liquid-glass liquid-glass-sheen rounded-2xl p-3.5">
             <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Queue</div>
             <div id="statCount" class="text-lg font-bold text-slate-900 dark:text-white tabular-nums mt-0.5">0 files</div>
           </div>
-          <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3.5">
+          <div class="liquid-glass liquid-glass-sheen rounded-2xl p-3.5">
             <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Original Size</div>
             <div id="statOrigSize" class="text-lg font-bold text-slate-900 dark:text-white tabular-nums mt-0.5">0 KB</div>
           </div>
-          <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3.5">
+          <div class="liquid-glass liquid-glass-sheen rounded-2xl p-3.5">
             <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Converted Size</div>
             <div id="statNewSize" class="text-lg font-bold text-brand-600 dark:text-brand-400 tabular-nums mt-0.5">0 KB</div>
           </div>
-          <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3.5">
+          <div class="liquid-glass liquid-glass-sheen rounded-2xl p-3.5">
             <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Net Savings</div>
             <div id="statSaved" class="text-lg font-bold text-emerald-600 dark:text-emerald-400 tabular-nums mt-0.5">0%</div>
           </div>
@@ -949,7 +1062,7 @@
         <div id="queueList" class="space-y-3"></div>
 
         <!-- Empty State Helper -->
-        <div id="emptyStateHint" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6">
+        <div id="emptyStateHint" class="liquid-glass liquid-glass-sheen rounded-3xl p-6">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
             <div class="flex items-start gap-3">
               <div class="p-2 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 shrink-0">
@@ -990,7 +1103,7 @@
 
       <!-- PDF Hub Directory -->
       <div id="pdfHubView" class="space-y-5">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="liquid-glass liquid-glass-sheen rounded-3xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">PDF Tools — 100% Client-Side</h2>
             <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">22 private, browser-powered PDF tools — including Compression, OCR, Security &amp; Visual Editing.</p>
@@ -1008,12 +1121,12 @@
         </div>
 
         <!-- Category Filter Strip -->
-        <div role="group" aria-label="Filter PDF tools by category" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 snap-x">
-          <button type="button" data-pdf-cat="all" class="pdf-cat-btn shrink-0 snap-start px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm">All Tools (22)</button>
-          <button type="button" data-pdf-cat="organize" class="pdf-cat-btn shrink-0 snap-start px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">Organize (6)</button>
-          <button type="button" data-pdf-cat="convert" class="pdf-cat-btn shrink-0 snap-start px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">Convert &amp; Extract (4)</button>
-          <button type="button" data-pdf-cat="edit" class="pdf-cat-btn shrink-0 snap-start px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">Edit, Sign &amp; Redact (6)</button>
-          <button type="button" data-pdf-cat="optimize" class="pdf-cat-btn shrink-0 snap-start px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">Optimize, Security &amp; OCR (6)</button>
+        <div role="group" aria-label="Filter PDF tools by category" class="liquid-glass liquid-glass-sheen inline-flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full p-1.5 rounded-full snap-x">
+          <button type="button" data-pdf-cat="all" class="pdf-cat-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm">All Tools (22)</button>
+          <button type="button" data-pdf-cat="organize" class="pdf-cat-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">Organize (6)</button>
+          <button type="button" data-pdf-cat="convert" class="pdf-cat-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">Convert &amp; Extract (4)</button>
+          <button type="button" data-pdf-cat="edit" class="pdf-cat-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">Edit, Sign &amp; Redact (6)</button>
+          <button type="button" data-pdf-cat="optimize" class="pdf-cat-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">Optimize, Security &amp; OCR (6)</button>
         </div>
 
         <!-- 15-Tool Grid -->
@@ -1028,7 +1141,7 @@
 
       <!-- Active PDF Tool Workspace -->
       <div id="pdfActiveToolView" class="hidden space-y-5">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="liquid-glass liquid-glass-sheen rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <button id="btnPdfBackToHub" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0">
               <i data-lucide="arrow-left" class="w-4 h-4"></i>
@@ -1046,7 +1159,7 @@
         </div>
 
         <!-- Tool Result Banner -->
-        <div id="pdfResultArea" aria-live="polite" class="hidden bg-white dark:bg-slate-900 rounded-2xl border-2 border-emerald-500/60 p-4 sm:p-5 shadow-sm">
+        <div id="pdfResultArea" aria-live="polite" class="hidden liquid-glass-strong rounded-3xl border-2 border-emerald-500/60 p-4 sm:p-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
@@ -1091,7 +1204,7 @@
 
   <!-- Before / After Comparison Modal -->
   <div id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareTitle" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="compare-dialog bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+    <div class="compare-dialog liquid-glass-strong rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
         <div class="min-w-0">
           <h3 id="compareTitle" class="text-sm font-bold text-slate-900 dark:text-white truncate">Compare Output</h3>
@@ -1134,7 +1247,7 @@
 
   <!-- Command Palette Modal (Cmd/Ctrl + K) -->
   <div id="cmdKModal" role="dialog" aria-modal="true" aria-label="Quick jump command palette" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-start justify-center pt-16 sm:pt-24 p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 w-full max-w-lg shadow-2xl overflow-hidden">
+    <div class="liquid-glass-strong rounded-3xl w-full max-w-lg overflow-hidden">
       <div class="flex items-center gap-2.5 px-4 py-3 border-b border-slate-200 dark:border-slate-800">
         <i data-lucide="search" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0"></i>
         <input id="cmdKInput" type="text" placeholder="Jump to Image Converter, Merge PDF, OCR, Dark Mode..." aria-label="Search tools and actions" class="w-full bg-transparent text-sm text-slate-900 dark:text-white focus:outline-none" />
@@ -1773,7 +1886,7 @@
           const isNew = !state.animatedIds.has(item.id);
           if (isNew) state.animatedIds.add(item.id);
           card.dataset.cardId = String(item.id);
-          card.className = `queue-card ${isNew ? 'queue-card-enter ' : ''}bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-sm hover:border-slate-300 dark:hover:border-slate-700 transition`;
+          card.className = `queue-card liquid-glass liquid-glass-sheen ${isNew ? 'queue-card-enter ' : ''}rounded-3xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 hover:border-brand-500/60 transition`;
           if (isNew) {
             card.style.animationDelay = `${Math.min(newIndex * 35, 180)}ms`;
             newIndex++;
@@ -2059,9 +2172,9 @@
         document.querySelectorAll('.quick-preset-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             document.querySelectorAll('.quick-preset-btn').forEach((b) => {
-              b.className = 'quick-preset-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+              b.className = 'quick-preset-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
             });
-            btn.className = 'quick-preset-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-brand-600 text-white shadow-sm';
+            btn.className = 'quick-preset-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-brand-600 text-white shadow-sm';
 
             const p = btn.dataset.quickPreset;
             if (p === 'to-webp') {
@@ -2868,8 +2981,8 @@
         $('imageStudioView').classList.toggle('hidden', !isImg);
         $('pdfStudioView').classList.toggle('hidden', isImg);
 
-        const activeCls = 'studio-mode-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm transition';
-        const idleCls = 'studio-mode-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+        const activeCls = 'studio-mode-btn lg-active-pill flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition';
+        const idleCls = 'studio-mode-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
 
         $('studioTabImage').className = isImg ? activeCls : idleCls;
         $('studioTabPdf').className = !isImg ? activeCls : idleCls;
@@ -2891,7 +3004,7 @@
       }
       function makeToolCard(tool, isPinned) {
         const card = document.createElement('div');
-        card.className = 'group relative bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 shadow-sm transition flex items-stretch';
+        card.className = 'group relative liquid-glass liquid-glass-sheen rounded-3xl hover:border-brand-500/70 transition flex items-stretch';
         card.innerHTML = `
           <button type="button" class="open-tool-btn flex-1 text-left p-4 sm:p-5 flex items-start gap-3.5 min-w-0">
             <div class="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
@@ -4215,45 +4328,65 @@
             })();
 
             box.querySelector('#btnSaveEditedPdf').addEventListener('click', async () => {
-              const doc = await window.PDFLib.PDFDocument.load(f.bytes, { ignoreEncryption: true });
-              const font = await doc.embedFont(window.PDFLib.StandardFonts.HelveticaBold);
-              for (const [pStr, ops] of Object.entries(pdfState.editOps)) {
-                const pIdx = parseInt(pStr, 10) - 1;
-                if (!ops || !ops.length || pIdx < 0 || pIdx >= doc.getPageCount()) continue;
-                const page = doc.getPage(pIdx);
-                const { width, height } = page.getSize();
-                // Render strokes to transparent PNG overlay so smooth curves preserve vector PDF underneath
-                const strokeOps = ops.filter(o => o.type === 'stroke');
-                if (strokeOps.length) {
+              const btn = box.querySelector('#btnSaveEditedPdf');
+              btn.disabled = true;
+              btn.textContent = 'Saving Edited PDF...';
+              try {
+                const doc = await window.PDFLib.PDFDocument.load(f.bytes, { ignoreEncryption: true });
+                let editedCount = 0;
+                for (const [pStr, ops] of Object.entries(pdfState.editOps)) {
+                  const pIdx = parseInt(pStr, 10) - 1;
+                  if (!ops || !ops.length || pIdx < 0 || pIdx >= doc.getPageCount()) continue;
+                  const page = doc.getPage(pIdx);
+                  const { width, height } = page.getSize();
+                  // Render all strokes & Unicode text annotations onto a crisp 2x transparent PNG overlay
+                  // so symbols (like ✓), emojis, non-Latin scripts, and curves embed cleanly without WinAnsi errors
                   const oc = document.createElement('canvas');
-                  oc.width = Math.round(width * 2); oc.height = Math.round(height * 2);
+                  oc.width = Math.max(1, Math.round(width * 2));
+                  oc.height = Math.max(1, Math.round(height * 2));
                   const octx = oc.getContext('2d');
-                  strokeOps.forEach((op) => {
-                    octx.strokeStyle = op.highlight ? 'rgba(250, 204, 21, 0.45)' : op.color;
-                    octx.lineWidth = op.highlight ? 26 : 5;
-                    octx.lineCap = 'round'; octx.lineJoin = 'round';
-                    octx.beginPath();
-                    op.pts.forEach((pt, i) => i === 0 ? octx.moveTo(pt.x * oc.width, pt.y * oc.height) : octx.lineTo(pt.x * oc.width, pt.y * oc.height));
-                    octx.stroke();
+                  ops.forEach((op) => {
+                    octx.save();
+                    if (op.type === 'stroke' && op.pts && op.pts.length > 0) {
+                      octx.strokeStyle = op.highlight ? 'rgba(250, 204, 21, 0.45)' : op.color;
+                      octx.lineWidth = op.highlight ? 26 : 5;
+                      octx.lineCap = 'round';
+                      octx.lineJoin = 'round';
+                      octx.beginPath();
+                      if (op.pts.length === 1) {
+                        octx.moveTo(op.pts[0].x * oc.width, op.pts[0].y * oc.height);
+                        octx.lineTo(op.pts[0].x * oc.width + 0.5, op.pts[0].y * oc.height + 0.5);
+                      } else {
+                        op.pts.forEach((pt, i) => i === 0 ? octx.moveTo(pt.x * oc.width, pt.y * oc.height) : octx.lineTo(pt.x * oc.width, pt.y * oc.height));
+                      }
+                      octx.stroke();
+                    } else if (op.type === 'text' && op.text) {
+                      octx.font = `700 ${Math.round((op.size || 18) * 2)}px Inter, Helvetica, Arial, sans-serif`;
+                      octx.fillStyle = op.color || '#ff6115';
+                      octx.fillText(op.text, op.x * oc.width, op.y * oc.height);
+                    }
+                    octx.restore();
                   });
                   const blob = await new Promise(r => oc.toBlob(r, 'image/png'));
-                  const emb = await doc.embedPng(await blob.arrayBuffer());
-                  page.drawImage(emb, { x: 0, y: 0, width, height });
+                  if (blob) {
+                    const emb = await doc.embedPng(await blob.arrayBuffer());
+                    page.drawImage(emb, { x: 0, y: 0, width, height });
+                    editedCount++;
+                  }
                 }
-                ops.filter(o => o.type === 'text').forEach((op) => {
-                  const c = hexToRgb01(op.color);
-                  page.drawText(op.text, {
-                    x: op.x * width,
-                    y: height - op.y * height,
-                    size: op.size,
-                    font,
-                    color: window.PDFLib.rgb(c.r, c.g, c.b)
-                  });
-                });
+                const bytes = await doc.save();
+                showPdfResult(
+                  new Blob([bytes], { type: 'application/pdf' }),
+                  `edited-${f.name}`,
+                  editedCount > 0 ? `Saved edits on ${editedCount} page(s)` : 'Saved PDF (no new annotations added)'
+                );
+                toast('Edited PDF saved!', 'success');
+              } catch (err) {
+                toast('Could not save edited PDF: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+              } finally {
+                btn.disabled = false;
+                btn.textContent = 'Save Edited PDF';
               }
-              const bytes = await doc.save();
-              showPdfResult(new Blob([bytes], { type: 'application/pdf' }), `edited-${f.name}`, 'Annotations saved cleanly');
-              toast('Edited PDF saved!', 'success');
             });
           }
         }
@@ -4522,8 +4655,8 @@
           document.querySelectorAll('.pdf-cat-btn').forEach((b) => {
             const active = b.dataset.pdfCat === pdfState.catFilter;
             b.className = active
-              ? 'pdf-cat-btn shrink-0 snap-start px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm'
-              : 'pdf-cat-btn shrink-0 snap-start px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300';
+              ? 'pdf-cat-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm'
+              : 'pdf-cat-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300';
           });
           renderPdfToolGrid();
         });
@@ -4681,6 +4814,19 @@
       } catch (_) {}
 
       renderPdfToolGrid();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      if (!window.matchMedia || !window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+      document.addEventListener('pointermove', (e) => {
+        const el = e.target && e.target.closest ? e.target.closest('.liquid-glass-sheen') : null;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }, { passive: true });
     })();
   </script>
 </body>
